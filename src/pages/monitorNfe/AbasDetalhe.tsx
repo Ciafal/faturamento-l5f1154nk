@@ -112,35 +112,47 @@ export function AbaPedidoSap({ nfe }: { nfe: NfeDocumento }) {
               </tr>
             </thead>
             <tbody>
-              {vinculos.map((v) => (
-                <tr key={v.id} className="border-t hover:bg-slate-50">
-                  <td className="px-2 py-1.5">{v.item_nfe}</td>
-                  <td className="px-2 py-1.5 font-medium text-[#004c97]">{v.pedido_numero}</td>
-                  <td className="px-2 py-1.5">{v.pedido_item}</td>
-                  <td className="px-2 py-1.5">{v.material_sap || '—'}</td>
-                  <td className="px-2 py-1.5 text-right">{v.quantidade.toLocaleString('pt-BR')}</td>
-                  <td className="px-2 py-1.5">
-                    <Chip cor={CORES_CORRELACAO[v.tipo_vinculo]}>{v.tipo_vinculo}</Chip>
-                  </td>
-                  <td className="px-2 py-1.5">{v.status}</td>
-                  <td className="px-2 py-1.5">
-                    {v.origem === 'sugestao' ? 'Sugestão confirmada' : 'Manual'}
-                  </td>
-                  <td className="px-2 py-1.5 whitespace-nowrap">
-                    {formatarDataHoraNfe(v.created)}
-                  </td>
-                  <td className="px-2 py-1.5">{v.usuario}</td>
-                </tr>
-              ))}
+              {vinculos
+                .filter((v) => v.vinculado)
+                .map((v) => (
+                  <tr key={v.id} className="border-t hover:bg-slate-50">
+                    <td className="px-2 py-1.5">{v.item_numero}</td>
+                    <td className="px-2 py-1.5 font-medium text-[#004c97]">{v.pedido_numero}</td>
+                    <td className="px-2 py-1.5">{v.pedido_item}</td>
+                    <td className="px-2 py-1.5">{v.material_sap || '—'}</td>
+                    <td className="px-2 py-1.5 text-right">
+                      {v.quantidade_vinculada.toLocaleString('pt-BR')}
+                    </td>
+                    <td className="px-2 py-1.5">
+                      <Chip
+                        cor={
+                          CORES_CORRELACAO[
+                            v.origem === 'automatica' ? 'Correlacionada' : 'Divergente'
+                          ]
+                        }
+                      >
+                        {v.origem === 'automatica' ? 'Correlacionada' : 'Divergente'}
+                      </Chip>
+                    </td>
+                    <td className="px-2 py-1.5">{v.vinculado ? 'Ativo' : 'Inativo'}</td>
+                    <td className="px-2 py-1.5">
+                      {v.origem === 'automatica' ? 'Sugestão confirmada' : 'Manual'}
+                    </td>
+                    <td className="px-2 py-1.5 whitespace-nowrap">
+                      {formatarDataHoraNfe(v.created)}
+                    </td>
+                    <td className="px-2 py-1.5">{v.usuario}</td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>
       )}
-      {vinculos.some((v) => v.observacao) && (
+      {vinculos.some((v) => v.vinculado && v.criterio) && (
         <div className="rounded border bg-slate-50 px-2 py-1.5 text-[10px] text-slate-500">
           {vinculos
-            .filter((v) => v.observacao)
-            .map((v) => `Item ${v.item_nfe}: ${v.observacao}`)
+            .filter((v) => v.vinculado && v.criterio)
+            .map((v) => `Item ${v.item_numero}: ${v.criterio}`)
             .join(' · ')}
         </div>
       )}

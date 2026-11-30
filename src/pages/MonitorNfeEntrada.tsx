@@ -11,7 +11,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
 import {
   Select,
   SelectContent,
@@ -39,6 +38,7 @@ import DashboardCards from './monitorNfe/DashboardCards'
 import GradeNfe from './monitorNfe/GradeNfe'
 import DetalheNfe from './monitorNfe/DetalheNfe'
 import DialogAcusarRecebimento from './monitorNfe/DialogAcusarRecebimento'
+import DialogCorrelacao from './monitorNfe/DialogCorrelacao'
 
 export interface FiltrosNfe {
   empresa: string
@@ -83,6 +83,9 @@ const MonitorNfeEntrada: React.FC = () => {
   const [docDetalhe, setDocDetalhe] = useState<NfeDocumento | null>(null)
   const [docRecebimento, setDocRecebimento] = useState<NfeDocumento | null>(null)
   const [processandoRecebimento, setProcessandoRecebimento] = useState(false)
+  // Fila de correlação (ETAPA 2): a 1ª NF-e da fila é exibida no diálogo;
+  // "restam" informa quantas vêm depois (correlação em lote pela seleção).
+  const [filaCorrelacao, setFilaCorrelacao] = useState<NfeDocumento[]>([])
 
   const carregar = useCallback(async () => {
     setCarregando(true)
@@ -205,6 +208,25 @@ const MonitorNfeEntrada: React.FC = () => {
       setProcessandoRecebimento(false)
     }
   }
+
+  // ---- Correlação NF-e x Pedidos SAP (ETAPA 2) -----------------------------
+
+  const aoCorrelacionar = (docs: NfeDocumento[]) => {
+    if (docs.length === 0) return
+    setFilaCorrelacao(docs)
+  }
+
+  // Após CONFIRMAR no diálogo: recarrega os documentos SEM o spinner da grade
+  // (as colunas Pedido SAP/Correlação refletem o vínculo na hora) e avança a
+  // fila quando a correlação é em lote.
+  const aoCorrelacaoConfirmada = useCallback(async () => {
+    const atualizados = await listarNfeDocumentos()
+    setDocumentos(atualizados)
+    setDocDetalhe((atual) =>
+      atual ? (atualizados.find((d) => d.id === atual.id) ?? atual) : atual,
+    )
+    setFilaCorrelacao((fila) => fila.slice(1))
+  }, [])
 
   const alternarSelecao = (id: string) => {
     setSelecionadas((sel) => (sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]))
@@ -446,6 +468,7 @@ const MonitorNfeEntrada: React.FC = () => {
         onAbrirDetalhe={setDocDetalhe}
         onAcusarRecebimento={setDocRecebimento}
         onExportarCsv={aoExportarCsv}
+        onCorrelacionar={aoCorrelacionar}
       />
 
       {/* Detalhe (Dialog) */}
@@ -462,6 +485,16 @@ const MonitorNfeEntrada: React.FC = () => {
         onConfirmar={aoConfirmarRecebimento}
         onCancelar={() => setDocRecebimento(null)}
       />
+
+      {/* Dialog Correlação NF-e x Pedidos SAP (ETAPA 2) */}
+      {filaCorrelacao.length > 0 && (
+        <DialogCorrelacao
+          nfe={filaCorrelacao[0]}
+          restam={filaCorrelacao.length - 1}
+          onConfirmado={aoCorrelacaoConfirmada}
+          onFechar={() => setFilaCorrelacao([])}
+        />
+      )}
     </div>
   )
 }

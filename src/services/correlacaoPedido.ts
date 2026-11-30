@@ -7,7 +7,7 @@
 // NUNCA se simula sucesso de consulta real. Toda a correlação opera em MODO
 // DEMONSTRAÇÃO sobre a coleção nfe_pedidos_sap (is_simulated=true, seed 0018).
 //
-import { pb } from '@/lib/pocketbase/client'
+import pb from '@/lib/pocketbase/client'
 import type {
   CriterioSugestao,
   NfeDocumento,

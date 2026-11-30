@@ -99,7 +99,7 @@ const DialogCorrelacao: React.FC<DialogCorrelacaoProps> = ({
         const iniciais: Record<string, Par> = {}
         for (const v of vinc) {
           if (!v.vinculado) continue
-          const row = peds.find((p) => p.id === v.pedidoRowRef)
+          const row = peds.find((p) => p.numero === v.pedido_numero && p.item === v.pedido_item)
           iniciais[v.nfe_item] = {
             pedidoRowId: row ? row.id : `${v.pedido_numero}/${v.pedido_item}`,
             origem: v.origem,
