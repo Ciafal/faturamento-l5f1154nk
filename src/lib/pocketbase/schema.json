@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:31:17.273Z",
+  "generatedAt": "2026-12-01T18:04:06.007Z",
   "collections": [
     {
       "name": "users",
@@ -29,19 +29,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "role",
@@ -238,19 +233,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -310,10 +300,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "entrada",
-            "saida"
-          ]
+          "selectValues": ["entrada", "saida"]
         },
         {
           "name": "numero_nf",
@@ -356,12 +343,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "sucesso",
-            "pendente",
-            "erro",
-            "ja_processado"
-          ]
+          "selectValues": ["sucesso", "pendente", "erro", "ja_processado"]
         },
         {
           "name": "documento_sap",
@@ -386,19 +368,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -445,24 +422,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_param_chave ON parametros_modulo (chave)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_param_chave ON parametros_modulo (chave)"]
     },
     {
       "name": "transportes_faturamento",
@@ -480,9 +450,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "faturamento_ciafal"
-          ]
+          "selectValues": ["faturamento_ciafal"]
         },
         {
           "name": "tknum",
@@ -555,19 +523,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -620,11 +583,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "5101",
-            "5102",
-            "5949"
-          ]
+          "selectValues": ["5101", "5102", "5949"]
         },
         {
           "name": "pedido_ciafal",
@@ -649,19 +608,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -696,20 +650,14 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "entrada",
-            "saida"
-          ]
+          "selectValues": ["entrada", "saida"]
         },
         {
           "name": "origem",
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "sap_sync",
-            "manual"
-          ]
+          "selectValues": ["sap_sync", "manual"]
         },
         {
           "name": "ativo",
@@ -722,24 +670,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_param_cfop_valor ON parametrizacao_cfop (cfop)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_param_cfop_valor ON parametrizacao_cfop (cfop)"]
     },
     {
       "name": "recebimentos_ks_demo",
@@ -757,9 +698,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "recebimento_ks"
-          ]
+          "selectValues": ["recebimento_ks"]
         },
         {
           "name": "numero_envio",
@@ -820,19 +759,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "status",
@@ -1105,19 +1039,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "filial",
@@ -1142,12 +1071,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "Pendente",
-            "Correlacionada",
-            "Sem Pedido",
-            "Divergente"
-          ]
+          "selectValues": ["Pendente", "Correlacionada", "Sem Pedido", "Divergente"]
         },
         {
           "name": "alertas_count",
@@ -1160,15 +1084,23 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "Pendente",
-            "Parcial",
-            "Total"
-          ]
+          "selectValues": ["Pendente", "Parcial", "Total"]
         },
         {
           "name": "pontos_correcao",
           "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "divergencias_resumo",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "divergencia_validada_em",
+          "type": "text",
           "required": false,
           "system": false
         }
@@ -1268,19 +1200,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "filial",
@@ -1293,11 +1220,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "Pendente",
-            "Parcial",
-            "Total"
-          ]
+          "selectValues": ["Pendente", "Parcial", "Total"]
         },
         {
           "name": "pedido_sap",
@@ -1318,9 +1241,7 @@
           "system": false
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_nfe_itens_nfe ON nfe_itens (nfe)"
-      ]
+      "indexes": ["CREATE INDEX idx_nfe_itens_nfe ON nfe_itens (nfe)"]
     },
     {
       "name": "nfe_recebimentos",
@@ -1417,24 +1338,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_nfe_receb_nfe ON nfe_recebimentos (nfe)"
-      ]
+      "indexes": ["CREATE INDEX idx_nfe_receb_nfe ON nfe_recebimentos (nfe)"]
     },
     {
       "name": "nfe_divergencias",
@@ -1459,11 +1373,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "Informativa",
-            "Atenção",
-            "Bloqueante"
-          ]
+          "selectValues": ["Informativa", "Atenção", "Bloqueante"]
         },
         {
           "name": "descricao",
@@ -1488,24 +1398,72 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "codigo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "campo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_nfe",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_sap",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "diferenca",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "correcao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "item_numero",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedido_numero",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status_tratamento",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["Pendente", "Tratada", "Justificada"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_nfe_div_nfe ON nfe_divergencias (nfe)"
-      ]
+      "indexes": ["CREATE INDEX idx_nfe_div_nfe ON nfe_divergencias (nfe)"]
     },
     {
       "name": "nfe_entrada_sap",
@@ -1566,24 +1524,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_nfe_entsap_nfe ON nfe_entrada_sap (nfe)"
-      ]
+      "indexes": ["CREATE INDEX idx_nfe_entsap_nfe ON nfe_entrada_sap (nfe)"]
     },
     {
       "name": "nfe_logs",
@@ -1655,14 +1606,10 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_nfe_logs_nfe ON nfe_logs (nfe_numero)"
-      ]
+      "indexes": ["CREATE INDEX idx_nfe_logs_nfe ON nfe_logs (nfe_numero)"]
     },
     {
       "name": "nfe_sync_state",
@@ -1716,24 +1663,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_nfe_sync_servico ON nfe_sync_state (servico)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_nfe_sync_servico ON nfe_sync_state (servico)"]
     },
     {
       "name": "nfe_config",
@@ -1775,19 +1715,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "integracao_habilitada",
@@ -1800,11 +1735,28 @@
           "type": "text",
           "required": false,
           "system": false
+        },
+        {
+          "name": "tol_qtd_percentual",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "tol_valor_reais",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "editavel_por",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["administrador", "fiscal", "compras"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_nfe_config_chave ON nfe_config (chave)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_nfe_config_chave ON nfe_config (chave)"]
     },
     {
       "name": "nfe_pedidos_sap",
@@ -1912,19 +1864,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -1999,10 +1946,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "automatica",
-            "manual"
-          ]
+          "selectValues": ["automatica", "manual"]
         },
         {
           "name": "criterio",
@@ -2027,19 +1971,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "vinculado",
@@ -2053,6 +1992,19 @@
         "CREATE INDEX idx_nfe_vinc_nfe_item ON nfe_vinculos_pedido (nfe, item_numero)",
         "CREATE INDEX idx_nfe_vinc_pedido ON nfe_vinculos_pedido (pedido_numero, pedido_item)"
       ]
+    },
+    {
+      "name": "nfe_pontos_correcao",
+      "type": "base",
+      "apiRules": {
+        "list": null,
+        "view": null,
+        "create": null,
+        "update": null,
+        "delete": null
+      },
+      "fields": [],
+      "indexes": []
     }
   ]
 }

@@ -102,6 +102,90 @@ export interface PontoCorrecao {
   problema: string
 }
 
+// ---- ETAPA 3: Motor de Divergências / Pontos de Correção -------------------
+
+export type StatusTratamentoDivergencia = 'Pendente' | 'Tratada' | 'Justificada'
+
+// Resumo por severidade gravado no documento após rodar o motor.
+export interface DivergenciasResumo {
+  bloqueantes: number
+  atencao: number
+  informativas: number
+  atualizado_em: string
+}
+
+export interface NfeDivergenciaDetalhe {
+  id: string
+  nfe: string
+  tipo: DivergenciaTipo
+  descricao: string
+  origem: string
+  data_deteccao: string
+  codigo: string
+  campo: string
+  valor_nfe: string
+  valor_sap: string
+  diferenca: string
+  correcao: string
+  item_numero: number
+  pedido_numero: string
+  status_tratamento: StatusTratamentoDivergencia
+  is_simulated: boolean
+}
+
+export interface NfePontoCorrecao {
+  id: string
+  nfe: string
+  tipo: string
+  descricao: string
+  severidade: DivergenciaTipo
+  campo: string
+  sugestao: string
+  responsavel: string
+  status: 'Aberto' | 'Tratado' | 'Justificado'
+  resolvido_por: string
+  resolvido_em: string
+  justificativa: string
+  item_numero: number
+  codigo: string
+  is_simulated: boolean
+  created: string
+  updated: string
+}
+
+export interface ToleranciasDivergencia {
+  qtd_percentual: number
+  valor_reais: number
+}
+
+export interface ResultadoMotorNfe {
+  nfe_id: string
+  numero: string
+  bloqueantes: number
+  atencao: number
+  informativas: number
+  criados: number
+  liberada_para_entrada: boolean
+}
+
+export interface RespostaMotorDivergencias {
+  sucesso: boolean
+  modo: string
+  tolerancias: ToleranciasDivergencia
+  mensagem: string
+  resultados: ResultadoMotorNfe[]
+  erros: { nfe_id: string; erro: string }[]
+}
+
+// Payload para marcar ponto de correção como tratado (hook ETAPA 3).
+export interface PayloadTratarPonto {
+  ponto_id: string
+  acao: 'tratar' | 'justificar'
+  justificativa?: string
+}
+
+// ---- Documento -------------------------------------------------------------
+
 export interface NfeDocumento {
   id: string
   empresa: string
@@ -142,6 +226,9 @@ export interface NfeDocumento {
   alertas_count?: number
   recebimento_status?: RecebimentoStatus
   pontos_correcao?: PontoCorrecao[]
+  // Campos novos da Etapa 3 (motor de divergências) — podem ficar vazios.
+  divergencias_resumo?: DivergenciasResumo
+  divergencia_validada_em?: string
   created: string
   updated: string
 }

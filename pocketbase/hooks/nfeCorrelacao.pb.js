@@ -297,13 +297,34 @@ routerAdd(
     }
     app.save(doc)
 
+    // ---- ETAPA 3: roda o motor de divergências automaticamente ----
+    // (vínculo gravado/desfeito altera a base de comparação NF-e × pedido).
+    let resumoDiv = null
+    try {
+      const corpo = JSON.stringify({ nfe_id: nfeId })
+      const resposta = app
+        .newLocalRequestClient()
+        .send('http://127.0.0.1:8090/backend/v1/ciafal/nfe/divergencias', 200, corpo, {
+          'content-type': 'application/json',
+        })
+      try {
+        resumoDiv = JSON.parse(String(resposta))
+      } catch (_) {}
+    } catch (_) {
+      resumoDiv = null
+    }
+
     return e.json(200, {
       sucesso: true,
-      mensagem: `Correlação gravada no HUB (demonstração): ${criados.length} vínculo(s), ${desvinculados.length} desvinculamento(s).`,
+      mensagem:
+        `Correlação gravada no HUB (demonstração): ${criados.length} vínculo(s), ` +
+        `${desvinculados.length} desvinculamento(s).` +
+        (resumoDiv && resumoDiv.sucesso ? ' Motor de divergências executado automaticamente.' : ''),
       vinculos_criados: criados.length,
       desvinculados: desvinculados.length,
       correlacao_status: statusCorrelacao,
       nfe_status: String(doc.get('status') || ''),
+      divergencias: resumoDiv && resumoDiv.resultados ? resumoDiv.resultados[0] : null,
     })
   },
   $apis.requireAuth(),
