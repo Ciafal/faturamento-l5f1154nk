@@ -39,6 +39,8 @@ import GradeNfe from './monitorNfe/GradeNfe'
 import DetalheNfe from './monitorNfe/DetalheNfe'
 import DialogAcusarRecebimento from './monitorNfe/DialogAcusarRecebimento'
 import DialogCorrelacao from './monitorNfe/DialogCorrelacao'
+import { PainelDivergencias } from './monitorNfe/PainelDivergencias'
+import { executarMotorDivergencias, MENSAGENS_DIVERGENCIA } from '@/services/divergenciasNfe'
 
 export interface FiltrosNfe {
   empresa: string
@@ -86,6 +88,9 @@ const MonitorNfeEntrada: React.FC = () => {
   // Fila de correlação (ETAPA 2): a 1ª NF-e da fila é exibida no diálogo;
   // "restam" informa quantas vêm depois (correlação em lote pela seleção).
   const [filaCorrelacao, setFilaCorrelacao] = useState<NfeDocumento[]>([])
+  // ETAPA 3: painel detalhado de divergências + validação em lote pelo motor.
+  const [docDivergencias, setDocDivergencias] = useState<NfeDocumento | null>(null)
+  const [validandoDivergencias, setValidandoDivergencias] = useState(false)
 
   const carregar = useCallback(async () => {
     setCarregando(true)
@@ -214,6 +219,41 @@ const MonitorNfeEntrada: React.FC = () => {
   const aoCorrelacionar = (docs: NfeDocumento[]) => {
     if (docs.length === 0) return
     setFilaCorrelacao(docs)
+  }
+
+  // ---- Motor de divergências (ETAPA 3) -------------------------------------
+
+  const aoAbrirDivergencias = (doc: NfeDocumento) => setDocDivergencias(doc)
+
+  // Validação em lote: chama o motor (endpoint /backend/v1/ciafal/nfe/
+  // divergencias), depois recarrega listarNfeDocumentos() e atualiza o doc
+  // do detalhe — a grade reflete o resumo sem recarregar a página.
+  const aoValidarDivergencias = async (docs: NfeDocumento[]) => {
+    if (docs.length === 0) return
+    setValidandoDivergencias(true)
+    try {
+      const resp = await executarMotorDivergencias(docs.map((d) => d.id))
+      const atualizados = await listarNfeDocumentos()
+      setDocumentos(atualizados)
+      setDocDetalhe((atual) =>
+        atual ? (atualizados.find((d) => d.id === atual.id) ?? atual) : atual,
+      )
+      const erros = resp.erros ?? []
+      toast({
+        title: 'Validação de divergências',
+        description: erros.length
+          ? `${MENSAGENS_DIVERGENCIA.sucessoLote(docs.length - erros.length)} ${erros.length} com erro.`
+          : MENSAGENS_DIVERGENCIA.sucessoLote(docs.length),
+      })
+    } catch (err: unknown) {
+      toast({
+        title: 'Erro ao validar divergências',
+        description: err instanceof Error ? err.message : String(err),
+        variant: 'destructive',
+      })
+    } finally {
+      setValidandoDivergencias(false)
+    }
   }
 
   // Após CONFIRMAR no diálogo: recarrega os documentos SEM o spinner da grade
@@ -469,6 +509,8 @@ const MonitorNfeEntrada: React.FC = () => {
         onAcusarRecebimento={setDocRecebimento}
         onExportarCsv={aoExportarCsv}
         onCorrelacionar={aoCorrelacionar}
+        onValidarDivergencias={aoValidarDivergencias}
+        onAbrirDivergencias={aoAbrirDivergencias}
       />
 
       {/* Detalhe (Dialog) */}
@@ -476,6 +518,7 @@ const MonitorNfeEntrada: React.FC = () => {
         nfe={docDetalhe}
         onClose={() => setDocDetalhe(null)}
         onAcusarRecebimento={() => setDocRecebimento(docDetalhe)}
+        onAbrirDivergencias={() => setDocDivergencias(docDetalhe)}
       />
 
       {/* Dialog Acusar Recebimento */}
@@ -495,6 +538,22 @@ const MonitorNfeEntrada: React.FC = () => {
           onFechar={() => setFilaCorrelacao([])}
         />
       )}
+
+      {/* Painel detalhado de divergências (ETAPA 3) */}
+      <PainelDivergencias
+        open={docDivergencias !== null}
+        onOpenChange={(abrir) => {
+          if (!abrir) setDocDivergencias(null)
+        }}
+        doc={docDivergencias}
+        isAdmin={user?.role === 'administrador'}
+        usuario={usuarioNome}
+        onAtualizado={(atualizado) => {
+          setDocumentos((docs) => docs.map((d) => (d.id === atualizado.id ? atualizado : d)))
+          setDocDetalhe((atual) => (atual && atual.id === atualizado.id ? atualizado : atual))
+          setDocDivergencias(atualizado)
+        }}
+      />
     </div>
   )
 }

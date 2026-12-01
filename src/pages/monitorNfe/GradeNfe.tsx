@@ -51,6 +51,8 @@ interface GradeNfeProps {
   onAbrirDetalhe: (doc: NfeDocumento) => void
   onAcusarRecebimento: (doc: NfeDocumento) => void
   onCorrelacionar: (docs: NfeDocumento[]) => void
+  onValidarDivergencias: (docs: NfeDocumento[]) => void
+  onAbrirDivergencias: (doc: NfeDocumento) => void
   onExportarCsv: () => void
 }
 
@@ -86,7 +88,7 @@ const COLUNAS: ColunaConfig[] = [
   { id: 'valor_total', rotulo: 'Valor NF (R$)', largura: 110, ordenavel: true, alinhar: 'right' },
   { id: 'pedido_sap', rotulo: 'Pedido SAP', largura: 100 },
   { id: 'correlacao_status', rotulo: 'Correlação', largura: 105 },
-  { id: 'tem_divergencia', rotulo: 'Divergência', largura: 90 },
+  { id: 'tem_divergencia', rotulo: 'Divergência', largura: 110 },
   { id: 'alertas_count', rotulo: 'Alertas', largura: 65, ordenavel: true, alinhar: 'right' },
   { id: 'recebimento_status', rotulo: 'Recebimento', largura: 95 },
   { id: 'acoes', rotulo: 'Ações', largura: 55, semRedimensionar: true },
@@ -116,6 +118,29 @@ function TextoVazio() {
 const podeAcusarRecebimento = (d: NfeDocumento) =>
   d.status === 'NF-e Nova' || d.status === 'Aguardando Recebimento'
 
+// Resumo legível da coluna Divergência (contagem do motor da Etapa 3 —
+// nunca inventado: sem resumo gravado, mantém o "Sim" legado).
+const resumoDivergencias = (d: NfeDocumento) => {
+  if (!d.tem_divergencia) return null
+  const { bloqueantes = 0, atencao = 0, informativas = 0 } = d.divergencias_resumo ?? {}
+  if (bloqueantes > 0) {
+    return {
+      rotulo: `${bloqueantes} bloqueante${bloqueantes > 1 ? 's' : ''}`,
+      cor: 'bg-red-50 text-red-700 border-red-200',
+    }
+  }
+  if (atencao > 0) {
+    return { rotulo: `${atencao} atenção`, cor: 'bg-amber-50 text-amber-700 border-amber-200' }
+  }
+  if (informativas > 0) {
+    return {
+      rotulo: `${informativas} informativa${informativas > 1 ? 's' : ''}`,
+      cor: 'bg-slate-100 text-slate-600 border-slate-200',
+    }
+  }
+  return { rotulo: 'Sim', cor: 'bg-red-50 text-red-700 border-red-200' }
+}
+
 const GradeNfe: React.FC<GradeNfeProps> = ({
   documentos,
   carregando,
@@ -126,6 +151,8 @@ const GradeNfe: React.FC<GradeNfeProps> = ({
   onAbrirDetalhe,
   onAcusarRecebimento,
   onCorrelacionar,
+  onValidarDivergencias,
+  onAbrirDivergencias,
   onExportarCsv,
 }) => {
   const [ordenacao, setOrdenacao] = useState<{ id: string; dir: 'asc' | 'desc' } | null>(null)
@@ -240,12 +267,24 @@ const GradeNfe: React.FC<GradeNfeProps> = ({
         ) : (
           <TextoVazio />
         )
-      case 'tem_divergencia':
-        return d.tem_divergencia ? (
-          <Chip cor="bg-red-50 text-red-700 border-red-200">Sim</Chip>
-        ) : (
-          <TextoVazio />
+      case 'tem_divergencia': {
+        const resumo = resumoDivergencias(d)
+        if (!resumo) return <TextoVazio />
+        return (
+          <button
+            type="button"
+            title="Abrir divergências da NF-e"
+            aria-label={`Ver divergências da NF-e ${d.numero}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              onAbrirDivergencias(d)
+            }}
+            className="inline-flex cursor-pointer rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#004c97] hover:brightness-95"
+          >
+            <Chip cor={resumo.cor}>{resumo.rotulo}</Chip>
+          </button>
         )
+      }
       case 'alertas_count':
         return (
           <span className={d.alertas_count ? 'font-semibold text-amber-700' : 'text-slate-500'}>
@@ -343,6 +382,16 @@ const GradeNfe: React.FC<GradeNfeProps> = ({
             >
               <Link2 className="mr-1 h-3 w-3" /> Correlacionar Pedido SAP
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 text-[11px]"
+              onClick={() =>
+                onValidarDivergencias(documentos.filter((d) => selecionadas.includes(d.id)))
+              }
+            >
+              <ClipboardCheck className="mr-1 h-3 w-3" /> Validar divergências
+            </Button>
             <Button variant="outline" size="sm" className="h-7 text-[11px]" onClick={onExportarCsv}>
               <Download className="mr-1 h-3 w-3" /> Exportar CSV
             </Button>
@@ -429,7 +478,7 @@ const GradeNfe: React.FC<GradeNfeProps> = ({
                       className={`${tdBase} bg-white group-hover:bg-slate-50 ${c.alinhar === 'right' ? 'text-right' : ''} ${fixa ? 'shadow-[2px_0_4px_-2px_rgba(0,0,0,0.12)]' : ''}`}
                       style={estilo}
                       onClick={
-                        c.id === 'selecao' || c.id === 'acoes'
+                        c.id === 'selecao' || c.id === 'acoes' || c.id === 'tem_divergencia'
                           ? (e) => e.stopPropagation()
                           : undefined
                       }
